@@ -1,10 +1,8 @@
-
 -- ==========================================
--- KAMPUSBUL - SQL RAPOR SORGULARI
+-- KAMPUSBUL - SQL SORGULARI
 -- ==========================================
 
 USE kampusbul_db;
-
 
 -- 1. TÜM KAYITLARI LİSTELE
 SELECT
@@ -21,7 +19,6 @@ INNER JOIN kullanicilar AS kullanici
 INNER JOIN urunler AS urun
     ON kayit.urun_id = urun.urun_id;
 
-
 -- 2. KAYIP EŞYALARI LİSTELE
 SELECT
     kayit.kayit_id,
@@ -36,7 +33,6 @@ INNER JOIN kullanicilar AS kullanici
 INNER JOIN urunler AS urun
     ON kayit.urun_id = urun.urun_id
 WHERE kayit.durum = 'KAYIP';
-
 
 -- 3. BULUNAN EŞYALARI LİSTELE
 SELECT
@@ -53,8 +49,8 @@ INNER JOIN urunler AS urun
     ON kayit.urun_id = urun.urun_id
 WHERE kayit.durum = 'BULUNDU';
 
-
--- 4. KAYIP VE BULUNAN EŞYALARI EŞLEŞTİR
+-- 4. KAYITLI EŞLEŞTİRMELERİ LİSTELE
+-- Bu sorgu eşleştirmeler tablosundaki kayıtları gösterir; otomatik eşleştirme yapmaz.
 SELECT
     eslestirme.eslestirme_id,
     kayip_kullanici.ad AS kaybeden_kisi,
@@ -76,7 +72,6 @@ INNER JOIN kullanicilar AS bulan_kullanici
 INNER JOIN urunler AS bulunan_urun
     ON bulunan_kayit.urun_id = bulunan_urun.urun_id;
 
-
 -- 5. KULLANICILARIN İLAN SAYILARI
 SELECT
     kullanici.kullanici_id,
@@ -91,14 +86,12 @@ GROUP BY
     kullanici.ad,
     kullanici.soyad;
 
-
 -- 6. KAYIP VE BULUNAN EŞYA İSTATİSTİĞİ
 SELECT
     durum,
     COUNT(*) AS toplam
 FROM kayitlar
 GROUP BY durum;
-
 
 -- 7. TABLOLARIN KAYIT SAYILARI
 SELECT 'kullanicilar' AS tablo, COUNT(*) AS kayit_sayisi
